@@ -22,12 +22,13 @@ Flash is a graduation project that combines an autonomous restaurant service rob
 1. [Project at a Glance](#project-at-a-glance)
 2. [Hardware Contribution](#hardware-contribution)
 3. [Hardware System](#hardware-system)
+   - [System Power and Wiring Overview](#system-power-and-wiring-overview)
    - [Battery Pack and Power Architecture](#battery-pack-and-power-architecture)
    - [Power Distribution PCB](#power-distribution-pcb)
    - [Motor Drive and Hoverboard Electronics](#motor-drive-and-hoverboard-electronics)
    - [Control Electronics and Sensing](#control-electronics-and-sensing)
-4. [Other Subsystems](#other-subsystems)
-5. [Project Presentation](#project-presentation)
+5. [Other Subsystems](#other-subsystems)
+6. [Project Presentation](#project-presentation)
  
 ---
  
@@ -61,6 +62,22 @@ My work on the robot hardware:
 ---
  
 ## Hardware System
+
+
+### System Power and Wiring Overview
+
+The first step of the project was to plan the whole hardware system in this diagram. Before selecting parts or designing any board, I mapped every component the robot needs and how each one connects, covering both power and signals. The diagram was then used to work out the power each component requires and to choose the battery, BMS and voltage converters.
+
+Each line type is color-coded by the legend: 42 V, 12 V, 5 V, ground, serial, I²C, PWM, digital signal, USB and the 3-phase motor lines.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3ebcf407-1a8b-4380-8588-5ab6d0b8a620"width="100%" />
+</p>
+<p align="center"><em><strong>Figure 2:</strong> System power and signal wiring diagram</em></p>
+
+---
+
+
  
 ### Battery Pack and Power Architecture
  
@@ -100,12 +117,12 @@ Real-life photographs of the process:
     <td align="center" width="50%">
       <img src="https://github.com/user-attachments/assets/6b5f49fc-32c7-48ac-aca3-fbe08c171f07" alt="Battery cell charging and checking setup" width="100%" />
       <br />
-      <em><strong>Figure 2:</strong> Cell charging and checking setup</em>
+      <em><strong>Figure 3:</strong> Cell charging and checking setup</em>
     </td>
     <td align="center" width="50%">
       <img src="https://github.com/user-attachments/assets/ab377d7e-9590-4c14-9ba7-bf0b4dd1b65a" alt="Cell arrangement in the battery holder" width="100%" />
       <br />
-      <em><strong>Figure 3:</strong> Cell arrangement in the holder</em>
+      <em><strong>Figure 4:</strong> Cell arrangement in the holder</em>
     </td>
   </tr>
 </table>
@@ -117,16 +134,21 @@ The finished 10S2P pack after spot welding, BMS connection and PVC heat-shrink i
 <p align="center">
   <img src="https://github.com/user-attachments/assets/1841534f-58ce-4063-84a9-a0c4504c0966" alt="Final assembled battery pack" width="30%" />
 </p>
-<p align="center"><em><strong>Figure 4:</strong> Final assembled battery pack</em></p>
+<p align="center"><em><strong>Figure 5:</strong> Final assembled battery pack</em></p>
  
 #### Battery Management System and Charging
  
-A **10S, 30 A BMS** protects and monitors the battery pack, and a matching battery charger was selected for it. The balance-lead connection hardware:
+A **10S, 30 A BMS** is sized for the robot's load as the robot's peak current is below 30 A protects the pack against:
+- Overcharge,
+- Over-discharge,
+- Overcurrent and
+- Short circuit, and
+- Balances the cells through the balance leads. 
  
 <p align="center">
   <img src="https://github.com/user-attachments/assets/2b176532-115d-4df8-8104-0237f0855f0f"width="40%" />
 </p>
-<p align="center"><em><strong>Figure 5:</strong> BMS balance-lead connection hardware</em></p>
+<p align="center"><em><strong>Figure 6:</strong> BMS balance-lead connection hardware</em></p>
  
 ---
  
@@ -137,7 +159,7 @@ A custom power distribution PCB distributes the battery supply to the robot elec
 <p align="center">
   <img src="https://github.com/user-attachments/assets/f1923607-40c0-4b03-b05a-9b8b49d4ce7a" alt="Power distribution PCB design" width="30%" />
 </p>
-<p align="center"><em><strong>Figure 6:</strong> Power distribution PCB</em></p>
+<p align="center"><em><strong>Figure 7:</strong> Power distribution PCB</em></p>
  
 
  
@@ -150,7 +172,7 @@ The robot base uses **two hoverboard BLDC drive motors**. The hoverboard driver 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/8a84565b-6870-4343-991e-a0f2a7661b90" alt="Hoverboard motor-drive electronics" width="70%" />
 </p>
-<p align="center"><em><strong>Figure 7:</strong> Hoverboard motor-drive electronics</em></p>
+<p align="center"><em><strong>Figure 8:</strong> Hoverboard motor-drive electronics</em></p>
  
 The drive base also includes the motor-wheel assemblies and their wiring:
  
@@ -159,12 +181,12 @@ The drive base also includes the motor-wheel assemblies and their wiring:
     <td align="center" width="50%">
       <img src="https://github.com/user-attachments/assets/a3d612f6-4c83-498c-878b-73352d8bcbe0" alt="Drive base and wheel assembly" width="700%" />
       <br />
-      <em><strong>Figure 8:</strong> Drive base and wheel assembly</em>
+      <em><strong>Figure 9:</strong> Drive base and wheel assembly</em>
     </td>
     <td align="center" width="50%">
       <img src="https://github.com/user-attachments/assets/d9221ab6-b09b-4864-80fe-ea02f43854f4" alt="Motor wiring detail" width="70%" />
       <br />
-      <em><strong>Figure 9:</strong> Motor wiring detail</em>
+      <em><strong>Figure 10:</strong> Motor wiring detail</em>
     </td>
   </tr>
 </table>
@@ -191,12 +213,12 @@ The control unit board and the BNO055 board:
     <td align="center" width="50%">
       <img src="https://github.com/user-attachments/assets/d618099a-fe86-4299-b117-3c3e6a59ce08" alt="Control unit board" width="80%" />
       <br />
-      <em><strong>Figure 10:</strong> Control unit board</em>
+      <em><strong>Figure 11:</strong> Control unit board</em>
     </td>
     <td align="center" width="50%">
       <img src="https://github.com/user-attachments/assets/5e8ab305-8135-4bf8-8d0d-d3b2583040e6" alt="BNO055 IMU board" width="50%" />
       <br />
-      <em><strong>Figure 11:</strong> BNO055 IMU board</em>
+      <em><strong>Figure 12:</strong> BNO055 IMU board</em>
     </td>
   </tr>
 </table>
