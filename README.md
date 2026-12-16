@@ -138,7 +138,7 @@ The finished 10S2P pack after spot welding, BMS connection and PVC heat-shrink i
  
 #### Battery Management System and Charging
  
-A **10S, 30 A BMS** is sized for the robot's load as the robot's peak current is below 30 A protects the pack against:
+A **10S, 30 A BMS** is sized for the robot's load as the robot's peak current is below 30 A the BMS protects the pack against:
 - Overcharge,
 - Over-discharge,
 - Overcurrent and
